@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convocação Mágica — Convite de Aniversário</title>
+<meta name="claude:search" content="Convite de aniversário interativo com tema de escola de magia: o convidado chega a um castelo gótico à noite, vê os portões se abrirem e escolhe entre dois caminhos. Aceitar leva a um formulário em pergaminho para confirmar presença; recusar provoca uma queda animada em um calabouço. Tem música orquestral sintetizada, velas flutuantes e partículas mágicas.">
+<meta name="description" content="Você recebeu uma convocação especial para uma celebração mágica!">
+<meta name="theme-color" content="#07060a">
+<meta property="og:title" content="Convocação Mágica">
+<meta property="og:description" content="Você recebeu uma convocação especial para uma celebração mágica!">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/scenes.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="vblur"><feGaussianBlur stdDeviation="0 7"/></filter>
+</svg>
+
+<main id="stage">
+
+  <!-- ============ CARREGAMENTO ============ -->
+  <section id="loader" class="scene loader active" aria-label="Carregando">
+    <div class="loader-glow"></div>
+    <div class="loader-crest" data-art="crest"></div>
+    <div class="loader-scroll">
+      <p class="quill-text"><span>Preparando sua convocação…</span></p>
+      <svg class="quill" viewBox="0 0 60 120" aria-hidden="true"><path d="M8 118 C 14 80 26 40 56 2 C 50 30 44 60 20 92 Z" fill="#efe3c6"/><path d="M8 118 C 18 84 30 50 54 6" stroke="#8a6a26" stroke-width="1.4" fill="none"/><path d="M6 120 L12 104" stroke="#2a1a0e" stroke-width="3"/></svg>
+    </div>
+    <div class="loader-bar"><i></i></div>
+  </section>
+
+  <!-- ============ FACHADA ============ -->
+  <section id="facade" class="scene facade" aria-labelledby="facade-title">
+    <div class="world">
+      <div class="sky"></div>
+      <div class="stars s1"></div><div class="stars s2"></div>
+      <div class="moon"><i></i></div>
+      <div class="cloud c1"></div><div class="cloud c2"></div>
+      <div class="mtn" data-art="mountains"></div>
+      <div class="castle-wrap" data-art="castle"></div>
+      <div class="forest-l" data-art="forest-l"></div>
+      <div class="forest-r" data-art="forest-r"></div>
+      <div class="mist m1"></div><div class="mist m2"></div><div class="mist m3"></div>
+    </div>
+    <div class="facade-copy">
+      <div class="mini-crest" data-art="crest"></div>
+      <h1 id="facade-title" class="title-gold">Você recebeu uma convocação especial para uma celebração mágica!</h1>
+      <button class="btn-magic big" id="btn-seguir" type="button"><span>Seguir</span></button>
+      <p class="sound-hint">Experiência com música e efeitos sonoros</p>
+    </div>
+  </section>
+
+  <!-- ============ PORTÕES ============ -->
+  <section id="gates" class="scene gates" aria-hidden="true">
+    <div class="wall"></div>
+    <div class="torch t-l"><i class="flame"></i></div>
+    <div class="torch t-r"><i class="flame"></i></div>
+    <div class="portal">
+      <div class="beyond"></div>
+      <div class="door door-l"><i class="band b1"></i><i class="band b2"></i><i class="band b3"></i><i class="ring"></i></div>
+      <div class="door door-r"><i class="band b1"></i><i class="band b2"></i><i class="band b3"></i><i class="ring"></i></div>
+      <div class="leak"></div>
+    </div>
+    <div class="portal-frame"></div>
+    <div class="flash"></div>
+  </section>
+
+  <!-- ============ SALÃO: ESCOLHA SEU DESTINO ============ -->
+  <section id="hall" class="scene hall" aria-labelledby="hall-title">
+    <div class="hall-world">
+      <div class="hall-bg"></div>
+      <div class="banners" data-art="banners"></div>
+      <div class="candles" data-art="candles"></div>
+      <div class="floor"></div>
+      <header class="hall-head">
+        <h2 id="hall-title" class="title-gold">Escolha seu destino</h2>
+        <p class="lead">Dois caminhos se abrem diante de você. Apenas um leva à celebração…</p>
+      </header>
+      <div class="paths">
+        <article class="path dark" id="path-dark">
+          <div class="plaque">Corredor Proibido</div>
+          <div class="arch-frame"><div class="arch"><div class="corr" data-art="corr-dark"></div><div class="arch-mist"></div><div class="eyes"><i></i><i></i></div></div></div>
+          <button class="btn-magic shadow" id="btn-nao" type="button"><span>Eu não vou</span></button>
+        </article>
+        <article class="path light" id="path-light">
+          <div class="plaque">Salão Principal</div>
+          <div class="arch-frame"><div class="arch"><div class="corr" data-art="corr-light"></div><div class="arch-glow"></div></div></div>
+          <button class="btn-magic" id="btn-sim" type="button"><span>Eu vou</span></button>
+        </article>
+      </div>
+      <svg class="cracks" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M500 400 L480 330 L520 280 L470 220 L505 160 L490 100"/>
+        <path d="M480 330 L400 300 L350 330 L280 310"/>
+        <path d="M520 280 L610 260 L660 290 L740 270"/>
+        <path d="M470 220 L410 200 L370 160"/>
+        <path d="M505 160 L570 140 L600 100"/>
+        <path d="M500 400 L560 360 L640 380 L720 350 L800 390"/>
+        <path d="M500 400 L430 370 L340 395 L240 360"/>
+      </svg>
+      <div class="chasm"></div>
+    </div>
+  </section>
+
+  <!-- ============ QUEDA ============ -->
+  <section id="fall" class="scene fall" aria-hidden="true">
+    <div class="shaft"></div>
+    <div class="shaft-light"></div>
+    <div class="debris"></div>
+    <div class="faller" data-art="wizard-fall"></div>
+    <div class="fall-smoke"></div>
+  </section>
+
+  <!-- ============ CALABOUÇO ============ -->
+  <section id="dungeon" class="scene dungeon" aria-labelledby="dungeon-msg">
+    <div class="dg-wall"></div>
+    <div class="dg-shade"></div>
+    <div class="chains"><i></i><i></i><i></i></div>
+    <div class="torch g t-l"><i class="flame"></i></div>
+    <div class="torch g t-r"><i class="flame"></i></div>
+    <div class="drips"><i></i><i></i><i></i><i></i></div>
+    <div class="bars"></div>
+    <div class="dg-floor"></div>
+    <div class="sitter"><div data-art="wizard-sit"></div><div class="dizzy"><i></i><i></i><i></i></div></div>
+    <div class="dg-smoke s1"></div><div class="dg-smoke s2"></div>
+    <div class="dg-panel">
+      <p id="dungeon-msg" class="dg-msg" aria-live="polite"></p>
+      <div class="dg-actions">
+        <button class="btn-magic" id="btn-voltar" type="button"><span>Voltar e reconsiderar</span></button>
+        <details class="absence">
+          <summary>Deixar meu nome no registro de ausências</summary>
+          <form id="absence-form" novalidate>
+            <div class="row2">
+              <label>Nome<input name="firstName" autocomplete="given-name" maxlength="40" required></label>
+              <label>Sobrenome<input name="lastName" autocomplete="family-name" maxlength="40" required></label>
+            </div>
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-msg" role="status"></p>
+            <button class="btn-magic shadow small" type="submit"><span>Registrar ausência</span></button>
+          </form>
+        </details>
+      </div>
+    </div>
+    <div class="ascend"></div>
+  </section>
+
+  <!-- ============ CONFIRMAÇÃO DE PRESENÇA ============ -->
+  <section id="rsvp" class="scene rsvp" aria-labelledby="rsvp-title">
+    <div class="library" data-art="shelves"></div>
+    <div class="library-shade"></div>
+    <div class="rsvp-scroll-area">
+      <div class="scroll" id="scroll">
+        <div class="roller top"></div>
+        <div class="sheet" id="sheet">
+          <div class="sheet-inner">
+
+            <!-- Formulário -->
+            <form id="rsvp-form" class="view view-form" novalidate>
+              <h2 id="rsvp-title" class="sheet-title">Confirmação de Presença</h2>
+              <div class="ornament" aria-hidden="true"></div>
+              <p class="sheet-lead">Com tinta e coragem, registre abaixo o nome do bruxo ou bruxa que atenderá à convocação.</p>
+              <p class="form-summary" role="alert" hidden></p>
+
+              <fieldset>
+                <legend>O convocado</legend>
+                <div class="row2">
+                  <div class="field"><label for="f-first">Nome</label><input id="f-first" name="firstName" autocomplete="given-name" maxlength="40" required><p class="err" id="e-firstName"></p></div>
+                  <div class="field"><label for="f-last">Sobrenome</label><input id="f-last" name="lastName" autocomplete="family-name" maxlength="40" required><p class="err" id="e-lastName"></p></div>
+                </div>
+                <div class="field age"><label for="f-age">Idade</label><input id="f-age" name="age" inputmode="numeric" pattern="[0-9]*" maxlength="3" required><p class="err" id="e-age"></p></div>
+              </fieldset>
+
+              <fieldset class="companion-q">
+                <legend>Você terá acompanhante?</legend>
+                <div class="seals" role="radiogroup" aria-label="Você terá acompanhante?">
+                  <label class="seal-opt"><input type="radio" name="hasCompanion" value="sim"><span class="seal-face">Sim</span></label>
+                  <label class="seal-opt"><input type="radio" name="hasCompanion" value="nao"><span class="seal-face">Não</span></label>
+                </div>
+                <p class="err" id="e-hasCompanion"></p>
+              </fieldset>
+
+              <div class="companion" id="companion" aria-hidden="true">
+                <div class="companion-inner">
+                  <fieldset>
+                    <legend>O acompanhante</legend>
+                    <div class="row2">
+                      <div class="field"><label for="f-cfirst">Nome do acompanhante</label><input id="f-cfirst" name="companionFirstName" maxlength="40" autocomplete="off"><p class="err" id="e-companionFirstName"></p></div>
+                      <div class="field"><label for="f-clast">Sobrenome do acompanhante</label><input id="f-clast" name="companionLastName" maxlength="40" autocomplete="off"><p class="err" id="e-companionLastName"></p></div>
+                    </div>
+                    <div class="field age"><label for="f-cage">Idade do acompanhante</label><input id="f-cage" name="companionAge" inputmode="numeric" pattern="[0-9]*" maxlength="3"><p class="err" id="e-companionAge"></p></div>
+                  </fieldset>
+                </div>
+              </div>
+
+              <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="sheet-actions">
+                <button class="btn-magic" type="submit"><span>Confirmar presença</span></button>
+                <button class="link-btn" type="button" id="btn-back-hall">Voltar aos caminhos</button>
+              </div>
+            </form>
+
+            <!-- Revisão -->
+            <section class="view view-review" hidden aria-labelledby="review-title">
+              <h2 id="review-title" class="sheet-title">Revise seu pergaminho</h2>
+              <div class="ornament" aria-hidden="true"></div>
+              <p class="sheet-lead">Confira os dados antes de selar. Depois de selado, o registro segue para os guardiões do castelo.</p>
+              <dl class="review-list" id="review-list"></dl>
+              <p class="form-summary review-error" role="alert" hidden></p>
+              <div class="sheet-actions">
+                <button class="btn-magic" type="button" id="btn-seal"><span>Selar e enviar</span></button>
+                <button class="link-btn" type="button" id="btn-edit">Corrigir dados</button>
+              </div>
+            </section>
+
+          </div>
+        </div>
+        <div class="roller bottom"></div>
+      </div>
+    </div>
+
+    <!-- Sucesso -->
+    <div class="success" id="success" hidden>
+      <div class="rays"></div>
+      <div class="rolled"><div class="rolled-paper"></div><div class="rolled-seal" data-art="seal"></div></div>
+      <h2 class="success-title"><span>Sua presença foi confirmada!</span><span class="script">Esperamos você em Hogwarts!</span></h2>
+      <p class="success-who" id="success-who"></p>
+      <dl class="event-details" id="event-details" hidden></dl>
+      <p class="demo-note" data-demo-only>Modo demonstração: este registro foi guardado apenas neste navegador, para teste. Nenhum dado foi enviado ou armazenado em servidor.</p>
+      <button class="btn-magic" type="button" id="btn-restart"><span>Voltar ao início</span></button>
+    </div>
+  </section>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="veil" id="veil"></div>
+
+<!-- Controle de áudio -->
+<div class="audio-ctl" id="audio-ctl">
+  <button class="audio-btn" id="audio-btn" type="button" aria-expanded="false" aria-controls="audio-panel" aria-label="Controles de som">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="note" d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5l11-2v11.5a2.5 2.5 0 1 1-2-2.45V7.2L9 8.5z"/><path class="slash" d="M3 3l18 18"/></svg>
+  </button>
+  <div class="audio-panel" id="audio-panel" hidden>
+    <label class="tog"><input type="checkbox" id="opt-music"><span>Música</span></label>
+    <label class="vol"><span>Volume</span><input type="range" id="opt-vol" min="0" max="1" step="0.05"></label>
+    <label class="tog"><input type="checkbox" id="opt-sfx"><span>Efeitos sonoros</span></label>
+  </div>
+</div>
+
+<div class="demo-ribbon" data-demo-only>
+  <strong>Demonstração</strong><span class="long"> · cadastros simulados neste navegador</span> · <a href="admin/">painel</a>
+</div>
+
+<noscript><p class="noscript">Este convite mágico precisa de JavaScript ativado para funcionar.</p></noscript>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

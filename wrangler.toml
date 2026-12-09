@@ -1,0 +1,14 @@
+# Configuração Cloudflare Pages (+ Pages Functions, que rodam no runtime Cloudflare Workers) + D1.
+# Usado SOMENTE na etapa de hospedagem definitiva, após a aprovação da prévia.
+name = "convite-hogwarts"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "convite-hogwarts"
+database_id = "SUBSTITUIR-PELO-ID-DO-D1"   # gerado por: npx wrangler d1 create convite-hogwarts
+
+# Segredos (NUNCA colocar aqui; definir no painel ou via CLI):
+#   npx wrangler pages secret put ADMIN_PASSWORD
+#   npx wrangler pages secret put SESSION_SECRET

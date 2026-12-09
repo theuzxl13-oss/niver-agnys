@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Livro de Registros — Painel do Anfitrião</title>
+<meta name="claude:search" content="Painel administrativo protegido por senha para acompanhar as respostas de um convite de aniversário temático de escola de magia: lista de confirmados, recusas e acompanhantes, busca por nome, estatísticas e exportação em CSV, com visual de livro-razão antigo.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin">
+  <!-- Login -->
+  <section class="login" id="login">
+    <form class="login-card" id="login-form" novalidate>
+      <div class="crest-sm" data-art="crest"></div>
+      <h1>Livro de Registros</h1>
+      <p class="sub">Área restrita aos guardiões do castelo.</p>
+      <label for="pw">Senha</label>
+      <input id="pw" name="password" type="password" autocomplete="current-password" required>
+      <p class="login-err" role="alert"></p>
+      <button class="btn-magic" type="submit"><span>Entrar</span></button>
+      <p class="hint" data-demo-only>Demonstração: a senha é <b>hogwarts</b>. Os dados exibidos são apenas os cadastros feitos neste navegador.</p>
+    </form>
+  </section>
+
+  <!-- Painel -->
+  <main class="panel" id="panel" hidden>
+    <header class="top">
+      <div class="brand"><div class="crest-xs" data-art="crest"></div><h1>Livro de Registros</h1></div>
+      <div class="top-actions">
+        <a class="link-btn" href="../">Ver convite</a>
+        <button class="link-btn" id="logout" type="button">Sair</button>
+      </div>
+    </header>
+    <p class="demo-banner" data-demo-only>Modo demonstração — os números abaixo vêm somente dos cadastros simulados neste navegador.
+      <button class="link-btn" id="clear-demo" type="button">Apagar dados de teste</button></p>
+
+    <section class="stats" id="stats" aria-label="Estatísticas"></section>
+
+    <section class="ledger">
+      <div class="tools">
+        <div class="tabs" role="tablist" aria-label="Filtrar">
+          <button role="tab" data-status="all" aria-selected="true">Todos</button>
+          <button role="tab" data-status="confirmed" aria-selected="false">Confirmados</button>
+          <button role="tab" data-status="declined" aria-selected="false">Recusas</button>
+          <button role="tab" data-status="companions" aria-selected="false">Com acompanhante</button>
+        </div>
+        <div class="tools-right">
+          <input type="search" id="q" placeholder="Pesquisar por nome…" aria-label="Pesquisar por nome">
+          <button class="btn-magic small" id="export" type="button"><span>Exportar CSV</span></button>
+        </div>
+      </div>
+      <p class="export-msg" role="status"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Convidado</th><th class="num">Idade</th><th>Presença</th><th>Acompanhante</th><th class="num">Idade acomp.</th><th>Cadastro</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden>Nenhum registro encontrado.</p>
+    </section>
+  </main>
+  <script type="module" src="../assets/js/admin.js"></script>
+</body>
+</html>

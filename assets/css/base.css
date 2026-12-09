@@ -1,0 +1,217 @@
+/*
+  VOICE   Convocação cerimonial e misteriosa, com humor gentil.
+  IDEA    Uma aventura dentro de um castelo de magia: cada tela é um ambiente do mesmo castelo.
+  PICTURE Cenários SVG originais (castelo, portões, salão, calabouço, biblioteca) gerados em código.
+  COLOUR  Noite preta/azul profundo, dourado envelhecido, vinho, marrom, verde-escuro.
+  TYPE    Cinzel Decorative (títulos), Cinzel (rótulos e botões), IM Fell English (texto), Pinyon Script (caligrafia).
+*/
+:root {
+  --black: #07060a;
+  --night: #0b1026;
+  --deep: #101a3d;
+  --gold: #c9a24a;
+  --gold-l: #f1d48a;
+  --gold-d: #7d5c1f;
+  --wine: #5a1020;
+  --wine-l: #8b1e34;
+  --brown: #3b2414;
+  --wood: #4a2c17;
+  --green: #0f2a1e;
+  --green-l: #2f6b4a;
+  --parch: #ead9b1;
+  --ink: #2a180b;
+  --f-deco: 'Cinzel Decorative', 'Cinzel', 'Times New Roman', serif;
+  --f-cap: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
+  --f-text: 'IM Fell English', 'Garamond', 'Times New Roman', serif;
+  --f-script: 'Pinyon Script', 'Apple Chancery', cursive;
+  --ease-cine: cubic-bezier(.65, 0, .35, 1);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+h1, h2, .dg-msg, .btn-magic, .plaque { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'dlig' 0, 'calt' 0, 'clig' 0; }
+body {
+  margin: 0; background: var(--black); color: #efe3c6;
+  font: 17px/1.55 var(--f-text);
+  overflow: hidden; -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
+}
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* ---------- Cenas ---------- */
+#stage { position: fixed; inset: 0; overflow: hidden; }
+.scene {
+  position: absolute; inset: 0; overflow: hidden;
+  visibility: hidden; opacity: 0; pointer-events: none;
+}
+.scene.active { visibility: visible; opacity: 1; pointer-events: auto; }
+.scene.under { visibility: visible; opacity: 1; pointer-events: none; }
+
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+.veil { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 60; }
+.veil.gold { background: radial-gradient(circle at 50% 55%, #fff6d6, #f3c46a 35%, #6b3c10 80%); }
+
+/* ---------- Tipografia ---------- */
+.title-gold {
+  font: 900 clamp(26px, 4.2vw, 52px)/1.08 var(--f-deco);
+  text-wrap: balance; margin: 0;
+  background: linear-gradient(180deg, #fff3cc 0%, #f1d48a 35%, #c9a24a 60%, #8a6524 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(241,190,90,.35));
+}
+.lead { font: italic clamp(16px, 1.6vw, 19px)/1.5 var(--f-text); color: #e9dcbc; margin: .6em auto 0; max-width: 34em; text-shadow: 0 2px 8px #000; text-wrap: balance; }
+
+/* ---------- Botão mágico (placa entalhada) ---------- */
+.btn-magic {
+  --edge: linear-gradient(180deg, #f8e2a0, #c9a24a 45%, #7d5c1f 100%);
+  --face: linear-gradient(180deg, #8b1e34, #5a1020 55%, #3a0814);
+  --txt: #f6e2a6;
+  --cut: 16px;
+  position: relative; isolation: isolate; cursor: pointer; border: 0; background: none;
+  min-height: 52px; padding: 16px 40px; margin: 0;
+  font: 700 clamp(14px, 1.5vw, 17px)/1 var(--f-cap); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--txt); text-shadow: 0 1px 0 #000, 0 0 10px rgba(255,210,120,.35);
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.6));
+  transition: transform .25s var(--ease-cine), filter .3s;
+  touch-action: manipulation;
+}
+.btn-magic::before, .btn-magic::after {
+  content: ''; position: absolute; z-index: -1;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%);
+}
+.btn-magic::before { inset: 0; background: var(--edge); }
+.btn-magic::after { inset: 2.5px; background: var(--face); --cut: 14.5px; box-shadow: inset 0 0 18px rgba(0,0,0,.6); }
+.btn-magic span { position: relative; display: inline-flex; align-items: center; gap: .7em; }
+.btn-magic span::before, .btn-magic span::after { content: '✦'; font-size: .7em; color: var(--gold); opacity: .85; }
+.btn-magic:hover, .btn-magic:focus-visible {
+  transform: translateY(-2px) scale(1.03);
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(255,200,100,.55));
+}
+.btn-magic:active { transform: translateY(1px) scale(.99); }
+.btn-magic:focus-visible { outline: none; }
+.btn-magic:focus-visible::before { background: linear-gradient(180deg, #fff, #f1d48a); }
+.btn-magic.big { padding: 20px 56px; font-size: clamp(16px, 1.8vw, 20px); letter-spacing: .3em; }
+.btn-magic.small { padding: 13px 26px; min-height: 46px; font-size: 13px; }
+.btn-magic.shadow {
+  --edge: linear-gradient(180deg, #9fb8aa, #4f6b5c 50%, #1d2b24);
+  --face: linear-gradient(180deg, #1a2e24, #0c1712 60%, #050a07);
+  --txt: #cfe8d9;
+  text-shadow: 0 1px 0 #000, 0 0 10px rgba(120,255,170,.3);
+}
+.btn-magic.shadow span::before, .btn-magic.shadow span::after { color: #6dbb8f; }
+.btn-magic.shadow:hover, .btn-magic.shadow:focus-visible { filter: drop-shadow(0 8px 18px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(110,255,170,.45)); }
+.btn-magic[disabled] { cursor: wait; opacity: .75; transform: none; }
+
+.link-btn {
+  background: none; border: 0; cursor: pointer; padding: 10px 6px; min-height: 44px;
+  font: italic 16px var(--f-text); color: inherit; text-decoration: underline; text-underline-offset: 4px; opacity: .85;
+}
+.link-btn:hover, .link-btn:focus-visible { opacity: 1; outline: none; text-decoration-thickness: 2px; }
+
+/* ---------- Tela de carregamento ---------- */
+.loader {
+  display: grid; place-items: center; align-content: center; gap: 22px;
+  background: radial-gradient(ellipse at 50% 45%, #1a1430 0%, #0a0812 55%, #030205 100%);
+  z-index: 5;
+}
+.loader-glow { position: absolute; width: 60vmin; height: 60vmin; border-radius: 50%; background: radial-gradient(circle, rgba(241,190,90,.22), transparent 65%); animation: breathe 2.6s ease-in-out infinite; }
+.loader-crest { width: clamp(110px, 22vmin, 170px); position: relative; animation: crestIn 1.2s var(--ease-cine) both; }
+.loader-crest svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 22px rgba(241,190,90,.35)); }
+.loader-scroll { position: relative; padding: 10px 34px; }
+.quill-text { margin: 0; font: clamp(28px, 5vw, 40px)/1.2 var(--f-script); color: #f3e3bd; white-space: nowrap; }
+.quill-text span { display: inline-block; clip-path: inset(0 100% 0 0); animation: write 1.6s .4s steps(28, end) forwards; }
+.quill { position: absolute; width: 30px; top: -34px; left: 30px; animation: quillMove 1.6s .4s steps(28, end) forwards, quillWob .16s linear infinite alternate; transform-origin: bottom left; }
+.loader-bar { width: min(240px, 60vw); height: 2px; background: rgba(241,212,138,.15); overflow: hidden; border-radius: 2px; }
+.loader-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, transparent, var(--gold-l)); transition: width .4s; }
+@keyframes write { to { clip-path: inset(0 0 0 0); } }
+@keyframes quillMove { to { left: calc(100% - 36px); } }
+@keyframes quillWob { from { transform: rotate(-5deg) translateY(0); } to { transform: rotate(4deg) translateY(-3px); } }
+@keyframes crestIn { from { opacity: 0; transform: scale(.85) translateY(10px); filter: blur(6px); } }
+@keyframes breathe { 50% { transform: scale(1.12); opacity: .7; } }
+
+/* ---------- Chamas (tochas e velas) ---------- */
+.flame {
+  position: absolute; display: block; width: 22px; height: 40px; left: 50%; bottom: 100%;
+  margin-left: -11px; border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+  background: radial-gradient(ellipse at 50% 75%, #fff8d6 0%, #ffd46b 25%, #ff8a1f 55%, rgba(255,80,0,0) 75%);
+  filter: blur(.6px); transform-origin: 50% 90%;
+  animation: flick 1.4s ease-in-out infinite alternate;
+  box-shadow: 0 0 40px 18px rgba(255,150,40,.28);
+}
+.torch.g .flame {
+  background: radial-gradient(ellipse at 50% 75%, #eaffe9 0%, #8dffb2 25%, #1fb860 55%, rgba(0,120,50,0) 75%);
+  box-shadow: 0 0 40px 18px rgba(60,220,120,.22);
+}
+@keyframes flick {
+  0% { transform: scale(1, 1) rotate(-2deg); opacity: .95; }
+  30% { transform: scale(.92, 1.08) rotate(2deg); }
+  60% { transform: scale(1.05, .94) rotate(-1deg); opacity: 1; }
+  100% { transform: scale(.96, 1.1) rotate(3deg); opacity: .9; }
+}
+.torch { position: absolute; width: 18px; height: 70px; }
+.torch::before { /* haste */
+  content: ''; position: absolute; inset: 10px 4px 0; border-radius: 3px;
+  background: linear-gradient(90deg, #1a120c, #4a3424 40%, #160f09);
+}
+.torch::after { /* suporte */
+  content: ''; position: absolute; left: -6px; right: -6px; top: 4px; height: 14px; border-radius: 3px 3px 8px 8px;
+  background: linear-gradient(180deg, #5a5a62, #1d1d22);
+}
+
+/* ---------- Controle de áudio ---------- */
+.audio-ctl { position: fixed; top: calc(12px + var(--safe-t)); right: 12px; z-index: 80; display: grid; justify-items: end; gap: 8px; }
+.audio-btn {
+  width: 46px; height: 46px; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+  border: 1.5px solid rgba(241,212,138,.55); color: var(--gold-l);
+  background: radial-gradient(circle at 35% 30%, #3b2a14, #140d06 70%);
+  box-shadow: 0 4px 14px rgba(0,0,0,.6), inset 0 0 10px rgba(0,0,0,.6);
+  transition: transform .2s, box-shadow .2s;
+}
+.audio-btn:hover, .audio-btn:focus-visible { transform: scale(1.06); box-shadow: 0 0 16px rgba(241,190,90,.5); outline: none; }
+.audio-btn svg { width: 22px; height: 22px; }
+.audio-btn .note { fill: currentColor; }
+.audio-btn .slash { stroke: #e8798c; stroke-width: 2.2; stroke-linecap: round; opacity: 0; transition: opacity .2s; }
+.audio-ctl.muted .slash { opacity: 1; }
+.audio-ctl.playing .audio-btn { animation: pulseRing 2.4s ease-in-out infinite; }
+@keyframes pulseRing { 50% { box-shadow: 0 0 0 4px rgba(241,212,138,.12), 0 4px 14px rgba(0,0,0,.6); } }
+.audio-panel {
+  width: 220px; padding: 14px 16px; border-radius: 10px;
+  background: linear-gradient(180deg, rgba(30,20,12,.96), rgba(12,8,5,.96));
+  border: 1px solid rgba(241,212,138,.35); box-shadow: 0 10px 30px rgba(0,0,0,.7);
+  font: 14px var(--f-cap); color: #f0dfb4; display: grid; gap: 12px;
+}
+.audio-panel label { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; cursor: pointer; }
+.tog input { appearance: none; width: 42px; height: 24px; border-radius: 12px; background: #2a1d10; border: 1px solid rgba(241,212,138,.4); position: relative; cursor: pointer; order: 2; transition: background .2s; }
+.tog input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #8a7a5a; transition: transform .2s, background .2s; }
+.tog input:checked { background: #5a1020; }
+.tog input:checked::after { transform: translateX(18px); background: var(--gold-l); }
+.tog input:focus-visible { outline: 2px solid var(--gold-l); outline-offset: 2px; }
+.vol { flex-direction: column; align-items: stretch !important; }
+.vol input { width: 100%; accent-color: var(--gold); height: 24px; }
+
+/* ---------- Faixa de demonstração ---------- */
+.demo-ribbon {
+  position: fixed; left: 10px; bottom: calc(10px + var(--safe-b)); z-index: 70;
+  font: 12px/1.3 var(--f-cap); letter-spacing: .03em; color: #e9d7a8;
+  background: rgba(10,7,4,.78); border: 1px solid rgba(241,212,138,.3); border-radius: 6px;
+  padding: 7px 10px; max-width: calc(100vw - 20px); backdrop-filter: blur(4px);
+}
+.demo-ribbon strong { color: var(--gold-l); }
+.demo-ribbon a { color: var(--gold-l); padding: 4px 0; }
+.demo-ribbon .long { display: inline; }
+@media (max-width: 600px) { .demo-ribbon { padding: 5px 9px; } .demo-ribbon .long { display: none; } }
+.is-live [data-demo-only] { display: none !important; }
+
+.noscript { position: fixed; inset: auto 0 40% 0; text-align: center; font-size: 20px; z-index: 99; }
+
+/* ---------- Utilidades de animação ---------- */
+.shake { animation: shake .5s linear infinite; }
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-5px, 3px) rotate(-.3deg); }
+  40% { transform: translate(4px, -4px); } 60% { transform: translate(-3px, 5px) rotate(.3deg); } 80% { transform: translate(5px, -2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
