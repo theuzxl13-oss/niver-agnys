@@ -2,10 +2,10 @@
 
 export const EVENT = {
   // Preencha para que apareçam na tela de confirmação. Campos vazios não são exibidos.
-  celebrant: '',   // ex.: 'Agnys'
-  date: '',        // ex.: 'Sábado, 14 de março de 2027'
-  time: '',        // ex.: '16h'
-  place: '',       // ex.: 'Salão Encantado — Rua das Corujas, 42'
+  celebrant: 'Agnys',
+  date: 'Segunda-feira, 21 de dezembro de 2026',
+  time: '21h',
+  place: 'Vellys Bar & Restaurante',
 };
 
 // Hosts em que o site roda com a API real (Cloudflare Pages + Functions + D1).
