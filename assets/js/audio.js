@@ -5,6 +5,7 @@
 
 const PREF_KEY = 'hogwarts-audio-v1';
 const TRACK_URL = 'assets/audio/trilha.mp3'; // deixe '' para usar apenas a trilha sintetizada
+const TRACK_START = 2.1; // segundos: pula o silêncio inicial e começa quando o piano entra
 const midi = (m) => 440 * Math.pow(2, (m - 69) / 12);
 const N = { C: 0, 'C#': 1, Db: 1, D: 2, Eb: 3, E: 4, F: 5, 'F#': 6, G: 7, Ab: 8, A: 9, Bb: 10, B: 11 };
 const note = (s) => { const m = /^([A-G][#b]?)(\d)$/.exec(s); return 12 * (+m[2] + 1) + N[m[1]]; };
@@ -51,6 +52,20 @@ class AudioEngine {
   onChange(fn) { this.listeners.add(fn); }
   emit() { this.listeners.forEach((fn) => fn(this.prefs, this.started)); }
   save() { try { localStorage.setItem(PREF_KEY, JSON.stringify(this.prefs)); } catch { /* ignore */ } this.emit(); }
+
+  /**
+   * Tenta tocar assim que o site abre. A maioria dos navegadores (principalmente celulares)
+   * só permite som após um toque; nesse caso devolve false e a música começa no primeiro toque.
+   */
+  async tryAutoplay() {
+    if (!this.prefs.music) return false;
+    try { this.unlock(); } catch { return false; } // cria o contexto e já tenta dar o play
+    if (!this.ctx) return false;
+    await Promise.race([this.ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 600))]);
+    await new Promise((r) => setTimeout(r, 400)); // dá tempo do play() ser aceito ou recusado
+    return this.playing;
+  }
+  get playing() { return !!(this.ctx && this.ctx.state === 'running' && this.started && (this.synth || (this.track && !this.track.paused))); }
 
   /** Deve ser chamado dentro de um gesto do usuário (clique/toque/tecla). */
   unlock() {
@@ -110,7 +125,9 @@ class AudioEngine {
     this.synth = !TRACK_URL;
     if (TRACK_URL) {
       const el = new Audio();
-      el.src = TRACK_URL; el.loop = true; el.preload = 'auto';
+      el.src = TRACK_URL; el.loop = false; el.preload = 'auto';
+      el.addEventListener('loadedmetadata', () => { if (el.currentTime < TRACK_START) el.currentTime = TRACK_START; });
+      el.addEventListener('ended', () => { el.currentTime = TRACK_START; if (this.started) el.play().catch(() => {}); });
       el.setAttribute('playsinline', '');
       el.addEventListener('error', () => this.fallbackToSynth());
       try {
@@ -156,6 +173,7 @@ class AudioEngine {
     if (this.synth) this.startScheduler();
     else {
       clearTimeout(this.pauseTimer);
+      if (this.track.currentTime < TRACK_START) { try { this.track.currentTime = TRACK_START; } catch { /* metadados ainda não carregados */ } }
       // play() precisa acontecer dentro do gesto do usuário (iOS/Android)
       this.track.play().catch((e) => { if (e?.name !== 'NotAllowedError') this.fallbackToSynth(); else { this.started = false; this.emit(); } });
     }

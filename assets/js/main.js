@@ -117,11 +117,23 @@ async function boot() {
   particles.setTheme('stars');
   const bar = $('.loader-bar i');
   requestAnimationFrame(() => { bar.style.width = '35%'; });
+  const autoplay = audio.tryAutoplay();
   const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
   fonts.then(() => { bar.style.width = '80%'; });
   await Promise.race([Promise.all([fonts, wait(2100)]), wait(4500)]);
   bar.style.width = '100%';
   await wait(250);
+
+  // Se o navegador bloqueou o som automático, um toque abre a convocação já com a música.
+  if (!(await autoplay) && audio.prefs.music && !audio.playing) {
+    const open = $('#btn-abrir');
+    $('.loader-bar').hidden = true;
+    open.hidden = false;
+    anim(open, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'ease-out' });
+    open.focus({ preventScroll: true });
+    await new Promise((r) => open.addEventListener('click', () => { audio.unlock(); audio.magic(0.06); r(); }, { once: true }));
+    anim(open, [{ opacity: 1 }, { opacity: 0 }], { duration: 400 });
+  }
 
   under('facade');
   const world = $('.facade .world');
