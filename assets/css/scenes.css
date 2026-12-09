@@ -497,3 +497,15 @@
 }
 .letter-sign { margin: 2px 0 0; font: clamp(30px, 5vw, 40px)/1.15 var(--f-script); color: #3a1c08; }
 .letter-ps { margin: 16px 0 0; font-style: italic; font-size: 16px; line-height: 1.45; color: #5b3a1c; }
+
+/* A carta só abre depois que a coruja entrega: pergaminho oculto até a entrega */
+.letter .letter-scroll { opacity: 0; }
+.letter.active .letter-scroll { animation: letterDeliver 1.3s cubic-bezier(.2,.7,.2,1) 2.3s both; }
+@keyframes letterDeliver {
+  from { opacity: 0; transform: translateY(26px) scale(.96); filter: brightness(1.7); }
+  to { opacity: 1; transform: none; filter: brightness(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter .letter-scroll { opacity: 1; }
+  .letter.active .letter-scroll { animation: none; }
+}
