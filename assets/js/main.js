@@ -197,8 +197,12 @@ async function enterCastle(ev) {
   await anim(S.gates, [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(3.2)', opacity: 1, offset: 0.7 }, { transform: 'scale(4)', opacity: 0 }], { duration: 1600, easing: 'cubic-bezier(.5,0,.6,1)' });
   activate('letter');
   $('.letter-scroll-area').scrollTop = 0;
-  audio.paper();
-  anim($('.letter-scroll'), [{ opacity: 0, transform: 'translateY(26px) scale(.96)', filter: 'brightness(1.7)' }, { opacity: 1, transform: 'none', filter: 'brightness(1)' }], { duration: 1400, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  // a coruja traz a carta voando; o pergaminho surge quando ela entrega
+  const letterScroll = $('.letter-scroll');
+  letterScroll.style.opacity = '0';
+  setTimeout(() => audio.paper(), T(1700));
+  anim(letterScroll, [{ opacity: 0, transform: 'translateY(26px) scale(.96)', filter: 'brightness(1.7)' }, { opacity: 1, transform: 'none', filter: 'brightness(1)' }], { duration: 1400, delay: 1700, easing: 'cubic-bezier(.2,.7,.2,1)' })
+    .then(() => { letterScroll.style.opacity = ''; }, () => {});
   // repõe a fachada para um eventual recomeço
   clearAnims(S.facade); clearAnims(S.gates);
   busy = false;

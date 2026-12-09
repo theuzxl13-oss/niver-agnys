@@ -462,3 +462,38 @@
   .letter .torch { display: none; }
   .letter-scroll-area { padding-top: calc(40px + var(--safe-t)); }
 }
+
+/* Coruja mensageira que traz a carta */
+.owl {
+  position: absolute; z-index: 5; left: 50%; top: 16%;
+  width: clamp(130px, 24vmin, 215px); opacity: 0; pointer-events: none;
+  filter: drop-shadow(0 14px 22px rgba(0,0,0,.65));
+}
+.owl svg { width: 100%; height: auto; display: block; overflow: visible; }
+.letter.active .owl { animation: owlDeliver 3.8s cubic-bezier(.3,.6,.3,1) both; }
+@keyframes owlDeliver {
+  0% { opacity: 0; transform: translate(calc(-50% + 68vw), -38vh) scale(.5) rotate(9deg); }
+  14% { opacity: 1; }
+  46% { opacity: 1; transform: translate(-50%, -64%) scale(1) rotate(-2deg); }
+  62% { opacity: 1; transform: translate(-50%, -46%) scale(1.02) rotate(1deg); }
+  78% { opacity: 1; transform: translate(-50%, -60%) scale(1) rotate(-3deg); }
+  100% { opacity: 0; transform: translate(calc(-50% - 72vw), -40vh) scale(.55) rotate(-11deg); }
+}
+.owl-wing { transform-box: view-box; }
+.owl-wing-l { transform-origin: 92px 86px; }
+.owl-wing-r { transform-origin: 128px 86px; }
+.letter.active .owl-wing-l { animation: flapL .5s ease-in-out infinite alternate; }
+.letter.active .owl-wing-r { animation: flapR .5s ease-in-out infinite alternate; }
+@keyframes flapL { from { transform: rotate(15deg); } to { transform: rotate(-17deg); } }
+@keyframes flapR { from { transform: rotate(-15deg); } to { transform: rotate(17deg); } }
+@media (prefers-reduced-motion: reduce) { .owl { display: none; } }
+
+/* Tipografia da carta de Hogwarts */
+.letter-from { margin: 6px 0 0; text-align: center; font-style: italic; font-size: 16px; color: #5b3a1c; }
+.letter-date { margin: 0 0 14px; text-align: right; font-style: italic; font-size: 16px; color: #5b3a1c; }
+.letter-subtitle {
+  margin: 20px 0 10px; text-align: center; font: 700 clamp(15px, 2.4vw, 19px) var(--f-cap);
+  letter-spacing: .14em; text-transform: uppercase; color: #6b1324; text-wrap: balance;
+}
+.letter-sign { margin: 2px 0 0; font: clamp(30px, 5vw, 40px)/1.15 var(--f-script); color: #3a1c08; }
+.letter-ps { margin: 16px 0 0; font-style: italic; font-size: 16px; line-height: 1.45; color: #5b3a1c; }
