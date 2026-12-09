@@ -1,7 +1,6 @@
 // Painel do anfitrião. No modo real, toda autorização acontece no servidor (token assinado).
 import { store, toCsv } from './store.js';
 import { IS_DEMO } from './config.js';
-import { crestSVG } from './art.js';
 
 const $ = (s) => document.querySelector(s);
 const TOKEN_KEY = 'hogwarts-admin-token';
@@ -10,7 +9,6 @@ let status = 'all';
 let rows = [];
 
 if (!IS_DEMO) document.documentElement.classList.add('is-live');
-document.querySelectorAll('[data-art="crest"]').forEach((el) => { el.innerHTML = crestSVG(); });
 try { token = sessionStorage.getItem(TOKEN_KEY); } catch { /* ignore */ }
 
 const fmtDate = (iso) => {

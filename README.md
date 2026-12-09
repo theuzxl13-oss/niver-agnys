@@ -4,10 +4,12 @@ Convite de aniversário em forma de aventura dentro de um castelo de magia: fach
 escolha entre dois caminhos, queda no calabouço para quem recusa e pergaminho de confirmação para quem aceita.
 
 - **Sem build**: HTML, CSS e JavaScript puro (ES modules). Funciona igual no GitHub Pages e no Cloudflare Pages.
-- **Arte 100% original** gerada em SVG pelo código (castelo, montanhas, portões, salão, calabouço, biblioteca, brasão).
-- **Trilha sonora original** composta em código e sintetizada ao vivo com Web Audio (valsa em ré menor: celesta,
-  harpa, cordas, flauta e baixo). Nenhuma gravação ou composição de terceiros. Efeitos sonoros também sintetizados.
-- Página leve: nenhuma imagem ou arquivo de áudio para baixar.
+- Cenários gerados em SVG pelo código (castelo, montanhas, portões, salão, calabouço, biblioteca).
+- **Escudo** (`assets/img/crest.webp`) e **trilha** (`assets/audio/trilha.mp3`, 128 kbps, em loop) fornecidos pelo anfitrião.
+  Atenção: são obras protegidas por direitos autorais de terceiros; publicá-las num site público é responsabilidade
+  do anfitrião e pode gerar pedido de remoção. Para voltar à valsa original sintetizada, apague `TRACK_URL` em
+  `assets/js/audio.js` (se o arquivo falhar ao carregar, a valsa sintetizada entra sozinha).
+- Efeitos sonoros sintetizados ao vivo com Web Audio.
 
 ## Estrutura
 
@@ -18,7 +20,7 @@ assets/css/              base.css · scenes.css · admin.css
 assets/js/
   main.js                diretor de cenas e transições
   art.js                 arte SVG procedural
-  audio.js               trilha + efeitos sonoros (Web Audio)
+  audio.js               trilha (arquivo + fallback sintetizado) e efeitos sonoros
   particles.js           partículas mágicas (canvas)
   form.js                formulário, revisão e envio
   validation.js          regras de validação (compartilhadas com a API)

@@ -1,8 +1,10 @@
-// Motor de áudio 100% sintetizado (Web Audio API).
-// Trilha ORIGINAL composta para este convite: valsa misteriosa em Ré menor (celesta, harpa,
-// cordas, flauta e baixo pizzicato). Nenhuma gravação ou composição de terceiros é usada.
+// Motor de áudio (Web Audio API).
+// Trilha principal: arquivo de áudio fornecido pelo anfitrião (TRACK_URL), tocado em loop e
+// roteado pelo mesmo mixer (volume, clima do calabouço, fades). Se o arquivo não carregar,
+// entra automaticamente a valsa original sintetizada abaixo. Os efeitos sonoros são sintetizados.
 
 const PREF_KEY = 'hogwarts-audio-v1';
+const TRACK_URL = 'assets/audio/trilha.mp3'; // deixe '' para usar apenas a trilha sintetizada
 const midi = (m) => 440 * Math.pow(2, (m - 69) / 12);
 const N = { C: 0, 'C#': 1, Db: 1, D: 2, Eb: 3, E: 4, F: 5, 'F#': 6, G: 7, Ab: 8, A: 9, Bb: 10, B: 11 };
 const note = (s) => { const m = /^([A-G][#b]?)(\d)$/.exec(s); return 12 * (+m[2] + 1) + N[m[1]]; };
@@ -31,7 +33,7 @@ const BEAT = 60 / BPM;
 const MOODS = {
   facade: { cutoff: 5200, drone: 0.0, mel: 1, harp: 0.9, pad: 0.8 },
   hall: { cutoff: 7000, drone: 0.0, mel: 1, harp: 1, pad: 1 },
-  dungeon: { cutoff: 900, drone: 0.9, mel: 0.35, harp: 0.4, pad: 0.7 },
+  dungeon: { cutoff: 900, drone: 0.6, mel: 0.35, harp: 0.4, pad: 0.7 },
   rsvp: { cutoff: 8000, drone: 0, mel: 0.9, harp: 1, pad: 0.9 },
   confirm: { cutoff: 9500, drone: 0, mel: 1.1, harp: 1.1, pad: 1 },
 };
@@ -59,7 +61,8 @@ class AudioEngine {
       this.build();
       document.addEventListener('visibilitychange', () => {
         if (!this.ctx) return;
-        if (document.hidden) this.ctx.suspend(); else this.ctx.resume();
+        if (document.hidden) { this.ctx.suspend(); this.track?.pause(); }
+        else { this.ctx.resume(); if (this.started && this.track && !this.synth) this.track.play().catch(() => {}); }
       });
     }
     if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
@@ -102,6 +105,34 @@ class AudioEngine {
       o.connect(lp).connect(g).connect(this.droneGain); o.start();
     }
     this.ambient();
+
+    // Trilha gravada
+    this.synth = !TRACK_URL;
+    if (TRACK_URL) {
+      const el = new Audio();
+      el.src = TRACK_URL; el.loop = true; el.preload = 'auto';
+      el.setAttribute('playsinline', '');
+      el.addEventListener('error', () => this.fallbackToSynth());
+      try {
+        c.createMediaElementSource(el).connect(this.musicBus);
+        this.track = el;
+        this.musicSend.gain.value = 0.1; // a gravação já tem a acústica da sala
+      } catch { this.synth = true; }
+    }
+  }
+
+  fallbackToSynth() {
+    if (this.synth) return;
+    this.synth = true;
+    this.track = null;
+    this.musicSend.gain.value = 0.5;
+    if (this.started) this.startScheduler();
+  }
+  startScheduler() {
+    clearInterval(this.timer);
+    this.nextTime = this.ctx.currentTime + 0.15;
+    this.timer = setInterval(() => this.schedule(), 120);
+    this.schedule();
   }
 
   impulse(sec, decay) {
@@ -121,10 +152,13 @@ class AudioEngine {
     const t = this.ctx.currentTime;
     this.musicBus.gain.cancelScheduledValues(t);
     this.musicBus.gain.setValueAtTime(this.musicBus.gain.value, t);
-    this.musicBus.gain.linearRampToValueAtTime(0.85, t + 3);
-    this.nextTime = t + 0.15;
-    this.timer = setInterval(() => this.schedule(), 120);
-    this.schedule();
+    this.musicBus.gain.linearRampToValueAtTime(this.synth ? 0.85 : 0.75, t + 3);
+    if (this.synth) this.startScheduler();
+    else {
+      clearTimeout(this.pauseTimer);
+      // play() precisa acontecer dentro do gesto do usuário (iOS/Android)
+      this.track.play().catch((e) => { if (e?.name !== 'NotAllowedError') this.fallbackToSynth(); else { this.started = false; this.emit(); } });
+    }
     this.emit();
   }
   stopMusic() {
@@ -135,6 +169,7 @@ class AudioEngine {
     this.musicBus.gain.cancelScheduledValues(t);
     this.musicBus.gain.setValueAtTime(this.musicBus.gain.value, t);
     this.musicBus.gain.linearRampToValueAtTime(0, t + 0.8);
+    if (this.track) { clearTimeout(this.pauseTimer); this.pauseTimer = setTimeout(() => { if (!this.started) this.track.pause(); }, 900); }
     this.emit();
   }
   schedule() {

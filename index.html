@@ -9,7 +9,9 @@
 <meta name="theme-color" content="#07060a">
 <meta property="og:title" content="Convocação Mágica">
 <meta property="og:description" content="Você recebeu uma convocação especial para uma celebração mágica!">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/crest-180.webp">
+<link rel="preload" href="assets/img/crest.webp" as="image" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap">
@@ -26,7 +28,7 @@
   <!-- ============ CARREGAMENTO ============ -->
   <section id="loader" class="scene loader active" aria-label="Carregando">
     <div class="loader-glow"></div>
-    <div class="loader-crest" data-art="crest"></div>
+    <div class="loader-crest"><img src="assets/img/crest.webp" alt="" width="520" height="561" decoding="async"></div>
     <div class="loader-scroll">
       <p class="quill-text"><span>Preparando sua convocação…</span></p>
       <svg class="quill" viewBox="0 0 60 120" aria-hidden="true"><path d="M8 118 C 14 80 26 40 56 2 C 50 30 44 60 20 92 Z" fill="#efe3c6"/><path d="M8 118 C 18 84 30 50 54 6" stroke="#8a6a26" stroke-width="1.4" fill="none"/><path d="M6 120 L12 104" stroke="#2a1a0e" stroke-width="3"/></svg>
@@ -48,7 +50,7 @@
       <div class="mist m1"></div><div class="mist m2"></div><div class="mist m3"></div>
     </div>
     <div class="facade-copy">
-      <div class="mini-crest" data-art="crest"></div>
+      <div class="mini-crest"><img src="assets/img/crest-180.webp" alt="" width="180" height="194"></div>
       <h1 id="facade-title" class="title-gold">Você recebeu uma convocação especial para uma celebração mágica!</h1>
       <button class="btn-magic big" id="btn-seguir" type="button"><span>Seguir</span></button>
       <p class="sound-hint">Experiência com música e efeitos sonoros</p>

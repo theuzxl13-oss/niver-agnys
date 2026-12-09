@@ -29,7 +29,6 @@ const particles = new Particles($('#fx'));
 /* ------------------------------------------------------------------ */
 function paintArt() {
   const map = {
-    crest: () => art.crestSVG(),
     mountains: () => art.mountainsSVG(),
     castle: () => art.castleSVG(),
     'forest-l': () => art.forestSVG(3),

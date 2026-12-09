@@ -117,8 +117,8 @@ button { font: inherit; color: inherit; }
   z-index: 5;
 }
 .loader-glow { position: absolute; width: 60vmin; height: 60vmin; border-radius: 50%; background: radial-gradient(circle, rgba(241,190,90,.22), transparent 65%); animation: breathe 2.6s ease-in-out infinite; }
-.loader-crest { width: clamp(110px, 22vmin, 170px); position: relative; animation: crestIn 1.2s var(--ease-cine) both; }
-.loader-crest svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 22px rgba(241,190,90,.35)); }
+.loader-crest { width: clamp(140px, 28vmin, 220px); position: relative; animation: crestIn 1.2s var(--ease-cine) both; }
+.loader-crest img { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 22px rgba(241,190,90,.35)); }
 .loader-scroll { position: relative; padding: 10px 34px; }
 .quill-text { margin: 0; font: clamp(28px, 5vw, 40px)/1.2 var(--f-script); color: #f3e3bd; white-space: nowrap; }
 .quill-text span { display: inline-block; clip-path: inset(0 100% 0 0); animation: write 1.6s .4s steps(28, end) forwards; }

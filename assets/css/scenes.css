@@ -53,8 +53,8 @@
   content: ''; position: absolute; inset: -10% -12%; z-index: -1; pointer-events: none;
   background: radial-gradient(ellipse at 50% 45%, rgba(2,3,10,.75), rgba(2,3,10,.35) 50%, transparent 72%);
 }
-.mini-crest { width: clamp(46px, 6vmin, 64px); }
-.mini-crest svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 12px rgba(241,190,90,.4)); }
+.mini-crest { width: clamp(60px, 8vmin, 84px); }
+.mini-crest img { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 12px rgba(241,190,90,.4)); }
 .facade .title-gold { font-size: clamp(25px, 4.1vw, 50px); max-width: 17em; }
 .sound-hint { margin: -4px 0 0; font: italic 14px var(--f-text); color: #cbbd98; opacity: .75; }
 
