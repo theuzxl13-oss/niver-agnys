@@ -190,17 +190,35 @@ async function enterCastle(ev) {
   anim($('.beyond'), [{ filter: 'brightness(.6)' }, { filter: 'brightness(1.2)' }], { duration: 3000 });
   await wait(2500);
 
-  // atravessando a passagem
+  // atravessando a passagem: primeiro a carta com as informações da festa
   audio.steps(4, 0.42);
-  under('hall');
-  $('.hall-world').style.transformOrigin = '50% 60%';
+  under('letter');
   anim($('.flash'), [{ opacity: 0 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], { duration: 1600, easing: 'ease-in-out' });
   await anim(S.gates, [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(3.2)', opacity: 1, offset: 0.7 }, { transform: 'scale(4)', opacity: 0 }], { duration: 1600, easing: 'cubic-bezier(.5,0,.6,1)' });
-  activate('hall');
-  anim($('.hall-world'), [{ transform: 'scale(1.18)', filter: 'brightness(1.6)' }, { transform: 'scale(1)', filter: 'brightness(1)' }], { duration: 1800, easing: 'cubic-bezier(.2,.7,.2,1)' });
-  hallIntro();
+  activate('letter');
+  $('.letter-scroll-area').scrollTop = 0;
+  audio.paper();
+  anim($('.letter-scroll'), [{ opacity: 0, transform: 'translateY(26px) scale(.96)', filter: 'brightness(1.7)' }, { opacity: 1, transform: 'none', filter: 'brightness(1)' }], { duration: 1400, easing: 'cubic-bezier(.2,.7,.2,1)' });
   // repõe a fachada para um eventual recomeço
   clearAnims(S.facade); clearAnims(S.gates);
+  busy = false;
+}
+
+// Carta → Salão (escolha dos dois caminhos)
+async function letterToHall(ev) {
+  if (busy) return; busy = true;
+  audio.unlock();
+  audio.magic();
+  const [bx, by] = center(ev.currentTarget);
+  particles.burst(bx, by, { n: 60, speed: 5 });
+  audio.steps(4, 0.42);
+  await veil(1, 700, true);
+  clearAnims(S.letter);
+  activate('hall');
+  particles.setTheme('ember');
+  veil(0, 800, true);
+  anim($('.hall-world'), [{ transform: 'scale(1.18)', filter: 'brightness(1.6)' }, { transform: 'scale(1)', filter: 'brightness(1)' }], { duration: 1800, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  hallIntro();
   busy = false;
 }
 
@@ -489,7 +507,11 @@ function initAudioUI() {
 /* ------------------------------------------------------------------ */
 /* Ligações                                                           */
 /* ------------------------------------------------------------------ */
+// Preenche a carta com os dados do evento (config.js)
+$$('[data-event]').forEach((el) => { const v = EVENT[el.dataset.event]; if (v) el.textContent = v; });
+
 $('#btn-seguir').addEventListener('click', enterCastle);
+$('#btn-letter-continue').addEventListener('click', letterToHall);
 $('#btn-nao').addEventListener('click', decline);
 $('#btn-sim').addEventListener('click', accept);
 $('#btn-voltar').addEventListener('click', reconsider);
@@ -507,6 +529,7 @@ if (IS_DEMO) {
     window.__jump = jump;
     setTimeout(async () => {
       while (!S.facade.classList.contains('active')) await new Promise((r) => setTimeout(r, 100));
+      if (jump === 'carta') { activate('letter'); particles.setTheme('ember'); }
       if (jump === 'salao') { activate('hall'); hallIntro(); particles.setTheme('ember'); }
       if (jump === 'calabouco') { activate('hall'); $('#btn-nao').click(); }
       if (jump === 'formulario') { activate('hall'); $('#btn-sim').click(); }
