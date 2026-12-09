@@ -271,7 +271,7 @@ async function decline(ev) {
   dripTimer = setInterval(() => { if (Math.random() < 0.6) audio.drip(); }, 1700);
   await typewrite($('#dungeon-msg'), DUNGEON_TEXT);
   $('.dg-actions').classList.add('show');
-  $('#btn-voltar').focus({ preventScroll: true });
+  if (matchMedia('(pointer: fine)').matches) $('#absence-form').firstName.focus({ preventScroll: true });
   busy = false;
 }
 
@@ -306,11 +306,16 @@ async function reconsider() {
   anim($('.hall-world'), [{ transform: 'translateY(30%)', filter: 'brightness(2)' }, { transform: 'none', filter: 'brightness(1)' }], { duration: 1300, easing: 'cubic-bezier(.2,.7,.2,1)' });
   hallIntro();
   clearAnims(S.dungeon);
-  $('.absence').open = false;
+  resetAbsence();
   busy = false;
 }
 
-// Registro opcional de ausência
+// Registro de ausência: quem recusa deixa o nome para o anfitrião saber
+function resetAbsence() {
+  const f = $('#absence-form');
+  f.reset(); f.classList.remove('done');
+  const m = f.querySelector('.form-msg'); m.textContent = ''; m.classList.remove('ok');
+}
 $('#absence-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.currentTarget, msg = f.querySelector('.form-msg'), btn = f.querySelector('button');
@@ -323,7 +328,9 @@ $('#absence-form').addEventListener('submit', async (e) => {
   btn.disabled = false;
   if (res.ok) {
     msg.classList.add('ok');
-    msg.textContent = res.status === 'exists' ? 'Sua ausência já estava registrada. Sentiremos sua falta!' : 'Ausência registrada. Sentiremos sua falta!';
+    const nome = v.data.firstName;
+    msg.textContent = res.status === 'exists' ? `${nome}, sua ausência já estava registrada. Sentiremos sua falta!` : `Ausência registrada, ${nome}. Sentiremos sua falta!`;
+    f.classList.add('done');
     if (IS_DEMO) msg.textContent += ' (demonstração: salvo só neste navegador)';
     audio.magic(0.05);
   } else {

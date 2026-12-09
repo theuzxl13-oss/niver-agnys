@@ -133,19 +133,17 @@
     <div class="dg-panel">
       <p id="dungeon-msg" class="dg-msg" aria-live="polite"></p>
       <div class="dg-actions">
+        <form id="absence-form" class="absence" novalidate>
+          <p class="absence-q">Para sabermos quem não poderá vir, deixe seu nome:</p>
+          <div class="row2">
+            <label>Nome<input name="firstName" autocomplete="given-name" maxlength="40" required></label>
+            <label>Sobrenome<input name="lastName" autocomplete="family-name" maxlength="40" required></label>
+          </div>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-msg" role="status"></p>
+          <button class="btn-magic shadow small" type="submit"><span>Registrar ausência</span></button>
+        </form>
         <button class="btn-magic" id="btn-voltar" type="button"><span>Voltar e reconsiderar</span></button>
-        <details class="absence">
-          <summary>Deixar meu nome no registro de ausências</summary>
-          <form id="absence-form" novalidate>
-            <div class="row2">
-              <label>Nome<input name="firstName" autocomplete="given-name" maxlength="40" required></label>
-              <label>Sobrenome<input name="lastName" autocomplete="family-name" maxlength="40" required></label>
-            </div>
-            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <p class="form-msg" role="status"></p>
-            <button class="btn-magic shadow small" type="submit"><span>Registrar ausência</span></button>
-          </form>
-        </details>
       </div>
     </div>
     <div class="ascend"></div>
