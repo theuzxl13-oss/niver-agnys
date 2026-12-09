@@ -7,7 +7,7 @@ pages_build_output_dir = "."
 [[d1_databases]]
 binding = "DB"
 database_name = "convite-hogwarts"
-database_id = "SUBSTITUIR-PELO-ID-DO-D1"   # gerado por: npx wrangler d1 create convite-hogwarts
+database_id = "ba44e88f-4e4d-491d-a86a-c5139e99d030"
 
 # Segredos (NUNCA colocar aqui; definir no painel ou via CLI):
 #   npx wrangler pages secret put ADMIN_PASSWORD
